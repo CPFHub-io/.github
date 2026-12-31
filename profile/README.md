@@ -1,52 +1,64 @@
-# CPFHub.io: CPF lookup API for Brazil
+# API de consulta de CPF, CNPJ e identidade.
 
-**Look up a CPF and get the name, gender and date of birth in JSON.** The CPF is Brazil's individual taxpayer ID. One REST call, one API key, and 50 free credits a month with no credit card.
+Saiba com quem você faz negócio. Verifique **pessoas (KYC)** e **empresas (KYB)** em uma só plataforma.
 
-[Website](https://www.cpfhub.io/en) · [Docs](https://www.cpfhub.io/en/documentation/getting-started) · [Pricing](https://www.cpfhub.io/en/pricing) · [Get an API key](https://app.cpfhub.io) · [Português](#português)
+**50 créditos grátis por mês, sem cartão.**
 
-## Quick start
+[Criar conta grátis](https://app.cpfhub.io) · [Documentação](https://www.cpfhub.io/documentacao/inicio) · [Preços](https://www.cpfhub.io/precos) · [Site](https://www.cpfhub.io) · [English](#cpf-cnpj-and-identity-api-for-brazil)
+
+### Consulta de CPF
+**Menos digitação, mais conversão.** Seu cliente digita o CPF. O nome aparece.
+- Nome, gênero e data de nascimento
+- Situação cadastral na Receita Federal
+- Pela API, pelo painel ou em lote
+
+[Ver API de consulta de CPF](https://www.cpfhub.io/api-consulta-cpf)
+
+### Consulta de CNPJ
+**Conheça a empresa além da fachada.** Veja os sócios e se ela está ativa.
+- Razão social, CNAE e endereço
+- Aceita CNPJ com letras e números
+- Pela API, pelo painel ou em lote
+
+[Ver API de consulta de CNPJ](https://www.cpfhub.io/consulta-cnpj)
+
+### Verificação de identidade
+**Barre a fraude, não o cadastro.** Fácil para o seu cliente. Difícil para o golpista.
+- Documento, selfie e prova de vida
+- Por link, com a sua marca e sem aplicativo
+
+[Ver verificação de identidade](https://www.cpfhub.io/verificacao-de-identidade)
+
+### Sua IA já sabe usar a CPFHub.io.
+Conecte Claude, Cursor, VS Code e outros agentes pelo servidor MCP: `https://api.cpfhub.io/mcp`
+
+[Conectar pelo MCP](https://www.cpfhub.io/documentacao/ai/mcp)
+
+## Comece agora
 
 ```bash
-# Look up a CPF you are authorized to check
+# CPF
 curl "https://api.cpfhub.io/cpf/$CPF" -H "x-api-key: $CPFHUB_API_KEY"
 
-# Check your key and balance, at no cost
-curl https://api.cpfhub.io/quota -H "x-api-key: $CPFHUB_API_KEY"
+# CNPJ
+curl "https://api.cpfhub.io/cnpj/$CNPJ" -H "x-api-key: $CPFHUB_API_KEY"
 ```
 
-A CPF that isn't found uses no credits. Call the API from your server only, and never expose the key in a browser or mobile app.
-
-## CPF lookup
-
-| Product | What you get | Endpoint |
-|---|---|---|
-| **Simple Lookup** | Name, gender and date of birth from a CPF | `GET /cpf/{cpf}` |
-| **Real-Time Lookup** | CPF registration status at Receita Federal, Brazil's tax authority | `POST /cpf/realtime` |
-| **Bulk Lookup** | The same data for a list of CPFs | `POST /cpf/bulk` |
-
-## Also with the same API key
-
-| Product | What you get | Endpoint |
-|---|---|---|
-| CNPJ Lookup | Company name, status, address, activities and partners | `GET /cnpj/{cnpj}` |
-| Identity Verification (KYC) | ID document, selfie and liveness check, through a link | `POST /kyc/links` |
-
-## For AI agents
-
-- **Remote MCP server:** `https://api.cpfhub.io/mcp`, for Claude, Cursor, VS Code and other clients
-- **OpenAPI:** [openapi.json](https://www.cpfhub.io/openapi.json)
-- **llms.txt:** [English](https://www.cpfhub.io/en/llms.txt) and [Portuguese](https://www.cpfhub.io/llms.txt)
+Uma chave e um saldo para todos os produtos. CPF ou CNPJ não encontrado não gasta crédito. Chame a API sempre do seu servidor, nunca do navegador.
 
 ---
 
-## Português
+# CPF, CNPJ and identity API for Brazil
 
-**API de consulta de CPF para empresas e desenvolvedores.** Envie o CPF e receba nome, gênero e data de nascimento em JSON. Também dá para ver a situação cadastral na Receita Federal em tempo real e consultar listas em lote.
+Know who you're doing business with. Verify **people (KYC)** and **companies (KYB)** by CPF and CNPJ, Brazil's tax IDs, on one platform.
 
-Com a mesma chave, você consulta CNPJ e faz a verificação de identidade (KYC) com documento, selfie e prova de vida.
+- **CPF lookup:** name, gender and date of birth, plus status from Brazil's tax authority
+- **CNPJ lookup:** legal name, business activity, address and partners
+- **Identity verification:** ID document, selfie and liveness check, by link
+- **MCP server for AI agents:** `https://api.cpfhub.io/mcp`
 
-O plano Grátis tem 50 créditos por mês, sem cartão. CPF não encontrado não consome crédito.
+50 free credits a month, no credit card. CPF or CNPJ not found? No credit used.
 
-[Site](https://www.cpfhub.io) · [Documentação](https://www.cpfhub.io/documentacao/inicio) · [Preços](https://www.cpfhub.io/precos) · [Servidor MCP](https://www.cpfhub.io/documentacao/ai/mcp) · [Criar conta grátis](https://app.cpfhub.io)
+[Get an API key](https://app.cpfhub.io) · [Docs](https://www.cpfhub.io/en/documentation/getting-started) · [Pricing](https://www.cpfhub.io/en/pricing) · [Website](https://www.cpfhub.io/en)
 
-<sub>CPFHub.io is a private company and is not affiliated with Receita Federal. Every lookup requires a legitimate purpose and a legal basis under LGPD, Brazil's data protection law. A CPFHub.io é uma empresa privada, sem vínculo com a Receita Federal.</sub>
+<sub>A CPFHub.io é uma empresa privada, sem vínculo com a Receita Federal. CPFHub.io is a private company and is not affiliated with Brazil's tax authority.</sub>
