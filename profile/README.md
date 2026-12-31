@@ -29,6 +29,14 @@ Saiba com quem você faz negócio. Verifique **pessoas (KYC)** e **empresas (KYB
 
 [Ver verificação de identidade](https://www.cpfhub.io/verificacao-de-identidade)
 
+### Assinatura eletrônica
+**Dê um rosto à assinatura.** Saiba quem assinou, não só que assinou.
+- Código por e-mail ou documento e selfie
+- Certificado e trilha de auditoria
+- No celular, sem criar conta
+
+[Ver assinatura eletrônica](https://www.cpfhub.io/assinatura-eletronica)
+
 ### Sua IA já sabe usar a CPFHub.io.
 Conecte Claude, Cursor, VS Code e outros agentes pelo servidor MCP: `https://api.cpfhub.io/mcp`
 
@@ -55,6 +63,7 @@ Know who you're doing business with. Verify **people (KYC)** and **companies (KY
 - **CPF lookup:** name, gender and date of birth, plus status from Brazil's tax authority
 - **CNPJ lookup:** legal name, business activity, address and partners
 - **Identity verification:** ID document, selfie and liveness check, by link
+- **E-signature:** email code, or ID document and selfie, with a certificate and audit trail
 - **MCP server for AI agents:** `https://api.cpfhub.io/mcp`
 
 50 free credits a month, no credit card. CPF or CNPJ not found? No credit used.
